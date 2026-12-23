@@ -271,13 +271,6 @@ export function CustardMysteryChapter({ onOpenLightbox }: ChapterComponentProps)
           usually the larger share.
         </p>
 
-        <StoryFigure
-          src="/images/ch01/05-starch-structures.png"
-          caption="From maize to starch: amylose and amylopectin"
-          filepath="public/images/ch01/05-starch-structures.png"
-          onZoom={onOpenLightbox}
-        />
-
         <p>
           "All those tiny glucose units are joined together to make one big molecule?" Bodhi asked.
           <br />

@@ -1,9 +1,9 @@
 import type { ChapterComponentProps } from '../types/book';
-
+import { StoryFigure } from '../components/StoryFigure';
 /**
  * 000 — Prologue: A little curiosity can take you a long way
  */
-export function PrologueChapter({ onSelectChapter }: ChapterComponentProps) {
+export function PrologueChapter({ onSelectChapter, onOpenLightbox }: ChapterComponentProps) {
   return (
     <article className="chapter-article" aria-labelledby="prologue-title">
       <header className="chapter-header">
@@ -26,6 +26,13 @@ export function PrologueChapter({ onSelectChapter }: ChapterComponentProps) {
           birds know where to fly? And is it possible to make a little volcano right in your
           kitchen?
         </p>
+
+        <StoryFigure
+                  src="/images/ch00/01-intro.png"
+                  caption="Introduction to Bodhi's kitchen lab"
+                  filepath="public/images/ch00/01-intro.png"
+                  onZoom={onOpenLightbox}
+                />
 
         <p>
           He likes taking things apart, putting them together, trying things out and finding out
