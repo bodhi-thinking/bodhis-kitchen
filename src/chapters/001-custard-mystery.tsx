@@ -507,11 +507,122 @@ export function CustardMysteryChapter({ onOpenLightbox }: ChapterComponentProps)
           "So cornflour and potato both have starch?"
           <br />
           "Exactly! And there are plenty of other foods we can investigate."
+          <br />
+          Bodhi looked at the two plates again.
+          "So starch is in potatoes too!"
+          <br />
+          "Yes. And in rice, wheat and many other foods. We have plenty more to investigate!"
+          <br />
+          Bodhi grinned. His ice cream plan had turned into something much more interesting. The custard was waiting in the refrigerator, but his list of questions was growing.
         </p>
       </section>
 
       {/* ====================================================================
-          PART 2 — ENCYCLOPAEDIA SPREAD (IODINE DETOUR)
+          PART 2 — THE KITCHEN LAB (SAFETY -> RECIPE -> MEASUREMENT MATHS)
+          ==================================================================== */}
+      <KitchenLab>
+        <div className="safety-box">
+          <h3>1. Before You Begin (Safety First!)</h3>
+
+          <h4>Set up your kitchen</h4>
+          <ul>
+            <li>Wash your hands and clean the work surface.</li>
+            <li>Use clean, dry bowls, spoons, measuring cups and a saucepan.</li>
+            <li>Keep the ingredients measured and ready before switching on the stove.</li>
+            <li>Use separate plates and utensils for experiments that are not part of the recipe.</li>
+          </ul>
+
+          <h4>Working safely</h4>
+          <ul>
+            <li>An adult should handle the stove, hot milk and saucepan.</li>
+            <li>Keep saucepan handles turned away from the edge of the counter.</li>
+            <li>Stir carefully to avoid splashing hot milk.</li>
+            <li>Never leave a heated saucepan unattended.</li>
+            <li>Do not taste experimental samples or mixtures containing Betadine.</li>
+          </ul>
+
+          <h4>Storing the custard</h4>
+          <ul>
+            <li>Transfer the custard to a clean, covered container.</li>
+            <li>Refrigerate promptly, keeping the refrigerator at 4&deg;C or below.</li>
+            <li>Do not leave milk-based custard at room temperature for more than 2 hours.</li>
+            <li>If the surrounding temperature is above 32&deg;C, refrigerate within 1 hour.</li>
+            <li>Keep it refrigerated until serving.</li>
+          </ul>
+
+          <h4>Why does this matter?</h4>
+          <p style={{ marginBottom: 0 }}>
+            Milk-based custard contains moisture and nutrients that can support bacterial growth.
+            Warm conditions allow bacteria to multiply more quickly. Refrigeration slows their
+            growth, but does not kill all bacteria. Clean preparation, safe cooking and proper
+            storage are all part of a successful kitchen experiment.
+          </p>
+        </div>
+
+        <div className="recipe-block">
+          <h3>2. Fruit Custard</h3>
+          <span className="recipe-meta">Makes: Approximately 6 servings</span>
+
+          <h4 className="sub-heading" style={{ marginTop: '0.5rem' }}>
+            Ingredients
+          </h4>
+          <ul>
+            <li>1 litre milk</li>
+            <li>5 tablespoons cornflour (corn starch)</li>
+            <li>&frac34; cup sugar</li>
+            <li>2 teaspoons vanilla essence</li>
+            <li>A few strands of saffron (optional)</li>
+            <li>Seasonal fruits such as banana, apple, grapes and pomegranate</li>
+          </ul>
+
+          <h4 className="sub-heading">Method</h4>
+          <ol>
+            <li>Set aside a little cold milk from the litre.</li>
+            <li>Mix the cornflour with this cold milk until you get a smooth, lump-free mixture.</li>
+            <li>Heat the remaining milk in a saucepan with the sugar and saffron.</li>
+            <li>Slowly pour in the cornflour mixture, stirring continuously.</li>
+            <li>Cook gently, stirring, until the custard thickens and coats the back of a spoon.</li>
+            <li>Switch off the heat and stir in the vanilla essence.</li>
+            <li>Allow the custard to cool, then refrigerate it in a covered container.</li>
+            <li>Add chopped fruits just before serving.</li>
+          </ol>
+        </div>
+
+        <div>
+          <h3>3. A Little Measurement Maths</h3>
+
+          <StoryFigure
+            src="/images/ch01/10-measurement-maths.png"
+            caption="A little measurement maths"
+            filepath="public/images/ch01/10-measurement-maths.png"
+            onZoom={onOpenLightbox}
+          />
+
+          <ul>
+            <li>1 litre = 1,000 ml</li>
+            <li>1 standard measuring cup = 250 ml</li>
+            <li>&frac34; cup = 187.5 ml</li>
+            <li>1 tablespoon = 15 ml</li>
+            <li>5 tablespoons = 75 ml</li>
+          </ul>
+
+          <p>
+            <em>
+              Note: Standard measuring cups and spoons are different from ordinary household cups
+              and spoons.
+            </em>
+          </p>
+
+          <div className="puzzle-box">
+            Quick kitchen puzzle: If &frac12; cup is 125 ml and &frac14; cup is 62.5 ml, can you see
+            why &frac34; cup is 187.5 ml?
+          </div>
+        </div>
+      </KitchenLab>
+
+
+      {/* ====================================================================
+          PART 3 — ENCYCLOPAEDIA SPREAD (IODINE DETOUR)
           ==================================================================== */}
       <EncyclopaediaSpread
         title="The Curious Case of Iodine"
@@ -708,7 +819,7 @@ export function CustardMysteryChapter({ onOpenLightbox }: ChapterComponentProps)
       </EncyclopaediaSpread>
 
       {/* ====================================================================
-          PART 3 — CLOSING BEAT: BODHI'S OBSERVATION NOTEBOOK
+          PART 4 - BODHI'S OBSERVATION NOTEBOOK
           ==================================================================== */}
       <ObservationNotebook>
         <h3>What I noticed</h3>
@@ -742,108 +853,6 @@ export function CustardMysteryChapter({ onOpenLightbox }: ChapterComponentProps)
         </p>
       </ObservationNotebook>
 
-      {/* ====================================================================
-          PART 4 — THE KITCHEN LAB (SAFETY -> RECIPE -> MEASUREMENT MATHS)
-          ==================================================================== */}
-      <KitchenLab>
-        <div className="safety-box">
-          <h3>1. Before You Begin (Safety First!)</h3>
-
-          <h4>Set up your kitchen</h4>
-          <ul>
-            <li>Wash your hands and clean the work surface.</li>
-            <li>Use clean, dry bowls, spoons, measuring cups and a saucepan.</li>
-            <li>Keep the ingredients measured and ready before switching on the stove.</li>
-            <li>Use separate plates and utensils for experiments that are not part of the recipe.</li>
-          </ul>
-
-          <h4>Working safely</h4>
-          <ul>
-            <li>An adult should handle the stove, hot milk and saucepan.</li>
-            <li>Keep saucepan handles turned away from the edge of the counter.</li>
-            <li>Stir carefully to avoid splashing hot milk.</li>
-            <li>Never leave a heated saucepan unattended.</li>
-            <li>Do not taste experimental samples or mixtures containing Betadine.</li>
-          </ul>
-
-          <h4>Storing the custard</h4>
-          <ul>
-            <li>Transfer the custard to a clean, covered container.</li>
-            <li>Refrigerate promptly, keeping the refrigerator at 4&deg;C or below.</li>
-            <li>Do not leave milk-based custard at room temperature for more than 2 hours.</li>
-            <li>If the surrounding temperature is above 32&deg;C, refrigerate within 1 hour.</li>
-            <li>Keep it refrigerated until serving.</li>
-          </ul>
-
-          <h4>Why does this matter?</h4>
-          <p style={{ marginBottom: 0 }}>
-            Milk-based custard contains moisture and nutrients that can support bacterial growth.
-            Warm conditions allow bacteria to multiply more quickly. Refrigeration slows their
-            growth, but does not kill all bacteria. Clean preparation, safe cooking and proper
-            storage are all part of a successful kitchen experiment.
-          </p>
-        </div>
-
-        <div className="recipe-block">
-          <h3>2. Fruit Custard</h3>
-          <span className="recipe-meta">Makes: Approximately 6 servings</span>
-
-          <h4 className="sub-heading" style={{ marginTop: '0.5rem' }}>
-            Ingredients
-          </h4>
-          <ul>
-            <li>1 litre milk</li>
-            <li>5 tablespoons cornflour (corn starch)</li>
-            <li>&frac34; cup sugar</li>
-            <li>2 teaspoons vanilla essence</li>
-            <li>A few strands of saffron (optional)</li>
-            <li>Seasonal fruits such as banana, apple, grapes and pomegranate</li>
-          </ul>
-
-          <h4 className="sub-heading">Method</h4>
-          <ol>
-            <li>Set aside a little cold milk from the litre.</li>
-            <li>Mix the cornflour with this cold milk until you get a smooth, lump-free mixture.</li>
-            <li>Heat the remaining milk in a saucepan with the sugar and saffron.</li>
-            <li>Slowly pour in the cornflour mixture, stirring continuously.</li>
-            <li>Cook gently, stirring, until the custard thickens and coats the back of a spoon.</li>
-            <li>Switch off the heat and stir in the vanilla essence.</li>
-            <li>Allow the custard to cool, then refrigerate it in a covered container.</li>
-            <li>Add chopped fruits just before serving.</li>
-          </ol>
-        </div>
-
-        <div>
-          <h3>3. A Little Measurement Maths</h3>
-
-          <StoryFigure
-            src="/images/ch01/10-measurement-maths.png"
-            caption="A little measurement maths"
-            filepath="public/images/ch01/10-measurement-maths.png"
-            onZoom={onOpenLightbox}
-          />
-
-          <ul>
-            <li>1 litre = 1,000 ml</li>
-            <li>1 standard measuring cup = 250 ml</li>
-            <li>&frac34; cup = 187.5 ml</li>
-            <li>1 tablespoon = 15 ml</li>
-            <li>5 tablespoons = 75 ml</li>
-          </ul>
-
-          <p>
-            <em>
-              Note: Standard measuring cups and spoons are different from ordinary household cups
-              and spoons.
-            </em>
-          </p>
-
-          <div className="puzzle-box">
-            Quick kitchen puzzle: If &frac12; cup is 125 ml and &frac14; cup is 62.5 ml, can you see
-            why &frac34; cup is 187.5 ml?
-          </div>
-        </div>
-      </KitchenLab>
 
       {/* ====================================================================
           PART 5 — NEXT MYSTERY TEASER
