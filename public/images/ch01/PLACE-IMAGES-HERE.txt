@@ -1,0 +1,15 @@
+Drop your 10 Chapter 1 illustration files into this folder (public/images/ch01/):
+
+  01-chefs-deal.png                -> Strawberry Ice Cream Chef's Deal
+  02-measuring-milk.png            -> Bodhi Measures One Litre of Milk
+  03-custard-thickening-safe.png   -> Updated stove scene (Amma handles stove/saucepan)
+  04-photosynthesis.png            -> Photosynthesis: Plants Store Food
+  05-starch-structures.png         -> From Maize to Starch: Molecular Pathways
+  06-gelatinisation.png            -> Starch Gelatinisation Infographic
+  07-retrogradation.png            -> Retrogradation: Custard Cooling Explained
+  08-starch-test.png               -> Bodhi's Blue-Black Starch Test
+  09-iodine-liquids.png            -> Iodine Colors Across Different Liquids
+  10-measurement-maths.png         -> A Little Measurement Maths
+
+Tip: Until an image file is added here, the book automatically shows a neat
+parchment frame displaying its caption and expected filename.

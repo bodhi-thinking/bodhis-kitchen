@@ -1,0 +1,815 @@
+/* ==========================================================================
+   1. DESIGN TOKENS — PAPER-CUT CHILDREN'S BOOK PALETTE
+   ========================================================================== */
+:root {
+  --parchment: #FBF3E4;
+  --parchment-deep: #F3E4CA;
+  --cream-card: #FFF9EC;
+  --ink: #2B1D14;
+  --ink-soft: #5C4435;
+  --saffron: #F6C84C;
+  --saffron-soft: #FDE8A8;
+  --terracotta: #D96B27;
+  --terracotta-dark: #B55015;
+  --sage: #6E8F3D;
+  --sage-soft: #E9F0DC;
+  --gingham-red: #D96459;
+  --gingham-red-soft: rgba(217, 100, 89, 0.28);
+  --border-warm: #E4D0B0;
+  --shadow-soft: 0 8px 24px rgba(43, 29, 20, 0.08);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ==========================================================================
+   2. BASE & PARCHMENT PAPER-GRAIN BACKGROUND
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  background-color: var(--parchment);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  font-family: var(--font-sans);
+  font-size: 1.08rem;
+  line-height: 1.78;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  color: var(--ink);
+  line-height: 1.25;
+  margin-top: 0;
+}
+
+p {
+  margin: 0 0 1.15rem;
+}
+
+ul, ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.4rem;
+}
+
+li {
+  margin-bottom: 0.45rem;
+}
+
+a {
+  color: var(--terracotta-dark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   3. TOP NAVIGATION BAR
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(251, 243, 228, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--border-warm);
+}
+
+.header-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.brand-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--saffron);
+  border: 2px solid var(--terracotta);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.chapter-nav {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  appearance: none;
+  border: 2px solid var(--border-warm);
+  background: var(--cream-card);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  min-height: 40px;
+}
+
+.nav-btn:hover {
+  border-color: var(--terracotta);
+  background: var(--saffron-soft);
+}
+
+.nav-btn[aria-current='page'] {
+  background: var(--saffron);
+  border-color: var(--terracotta);
+  color: var(--ink);
+  box-shadow: 0 3px 0 rgba(217, 107, 39, 0.28);
+}
+
+/* ==========================================================================
+   4. MAIN READING CONTAINER
+   ========================================================================== */
+.book-main {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.chapter-article {
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   5. SAFFRON PILLS, HEADERS & CALLOUTS
+   ========================================================================== */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--saffron);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid rgba(217, 107, 39, 0.35);
+  margin-bottom: 0.85rem;
+}
+
+.pill-sage {
+  background: var(--sage-soft);
+  color: #3F571D;
+  border-color: rgba(110, 143, 61, 0.4);
+}
+
+.chapter-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px dashed var(--border-warm);
+}
+
+.chapter-title {
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  margin-bottom: 0.45rem;
+}
+
+.chapter-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--terracotta-dark);
+  margin-bottom: 0;
+}
+
+.cook-along-banner {
+  background: var(--cream-card);
+  border: 2px solid var(--saffron);
+  border-left: 6px solid var(--terracotta);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.15rem;
+  margin-bottom: 2.25rem;
+  font-weight: 700;
+  font-size: 0.98rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-soft);
+}
+
+.cook-along-banner a {
+  color: var(--terracotta-dark);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.story-section {
+  margin-bottom: 2.5rem;
+}
+
+.section-heading {
+  font-size: clamp(1.35rem, 3.5vw, 1.65rem);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  color: var(--ink);
+}
+
+.section-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.45rem;
+  border-radius: var(--radius-pill);
+  background: var(--saffron);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.sub-heading {
+  font-size: 1.2rem;
+  color: var(--terracotta-dark);
+  margin: 1.5rem 0 0.65rem;
+}
+
+.scene-break {
+  text-align: center;
+  color: var(--terracotta);
+  font-size: 1.25rem;
+  letter-spacing: 0.5rem;
+  margin: 1.75rem 0;
+  user-select: none;
+}
+
+/* ==========================================================================
+   6. ILLUSTRATION FIGURES & FALLBACK FRAMES (TAP-TO-ZOOM)
+   ========================================================================== */
+.story-figure {
+  margin: 1.75rem 0 2rem;
+  padding: 0.75rem;
+  background: var(--cream-card);
+  border: 2px solid var(--border-warm);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  cursor: zoom-in;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.story-figure:hover {
+  border-color: var(--terracotta);
+  transform: translateY(-2px);
+}
+
+.story-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  background: var(--parchment-deep);
+}
+
+.story-figure figcaption {
+  margin-top: 0.7rem;
+  padding: 0 0.35rem;
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+  text-align: center;
+  font-weight: 600;
+}
+
+.zoom-hint {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--terracotta);
+  font-weight: 700;
+}
+
+.img-fallback {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(246, 200, 76, 0.22), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(217, 107, 39, 0.14), transparent 55%),
+    var(--parchment);
+  border: 2px dashed var(--terracotta);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  gap: 0.6rem;
+}
+
+.img-fallback-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--saffron-soft);
+  border: 2px solid var(--terracotta);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--terracotta-dark);
+}
+
+.img-fallback-caption {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  max-width: 38ch;
+}
+
+.img-fallback-path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  background: var(--cream-card);
+  border: 1px solid var(--border-warm);
+  color: var(--ink-soft);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+}
+
+/* ==========================================================================
+   7. ENCYCLOPAEDIA SPREAD (OPTIONAL DEEP DIVE)
+   ========================================================================== */
+.encyclopaedia-spread {
+  background: var(--cream-card);
+  border: 3px dashed var(--saffron);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.5rem;
+  margin: 2.75rem 0;
+  box-shadow: var(--shadow-soft);
+}
+
+.encyclopaedia-spread .spread-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--saffron-soft);
+}
+
+.encyclopaedia-spread h2 {
+  font-size: clamp(1.5rem, 4vw, 1.95rem);
+  margin-bottom: 0.25rem;
+}
+
+.encyclopaedia-note {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   8. BODHI'S OBSERVATION NOTEBOOK (LINED PAPER + SAGE ACCENTS)
+   ========================================================================== */
+.notebook-card {
+  background-color: #FFFDF7;
+  background-image:
+    linear-gradient(90deg, transparent 2.2rem, rgba(217, 100, 89, 0.22) 2.2rem, rgba(217, 100, 89, 0.22) 2.3rem, transparent 2.3rem),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 1.95rem, rgba(110, 143, 61, 0.16) 1.95rem, rgba(110, 143, 61, 0.16) 2.02rem);
+  border: 2px solid var(--sage);
+  border-radius: 6px 18px 18px 6px;
+  padding: 1.75rem 1.5rem 1.75rem 3rem;
+  margin: 2.75rem 0;
+  box-shadow: 0 10px 24px rgba(43, 29, 20, 0.08);
+  position: relative;
+}
+
+.notebook-card::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 16px;
+  right: 16px;
+  height: 10px;
+  background-image: radial-gradient(circle at 6px 6px, var(--parchment) 5px, transparent 5.5px);
+  background-size: 14px 10px;
+  background-repeat: repeat-x;
+}
+
+.notebook-card h2 {
+  color: #3F571D;
+  font-size: clamp(1.45rem, 3.8vw, 1.8rem);
+  margin-bottom: 1rem;
+}
+
+.notebook-card h3 {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--sage);
+  margin: 1.25rem 0 0.5rem;
+}
+
+.notebook-closing {
+  margin-top: 1.35rem;
+  padding-top: 1rem;
+  border-top: 2px dashed rgba(110, 143, 61, 0.35);
+  font-style: italic;
+  color: var(--ink-soft);
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   9. THE KITCHEN LAB (RED-AND-WHITE GINGHAM BORDER + PRINT BUTTON)
+   ========================================================================== */
+.kitchen-lab-outer {
+  background-color: var(--parchment);
+  background-image:
+    linear-gradient(90deg, var(--gingham-red-soft) 50%, transparent 50%),
+    linear-gradient(var(--gingham-red-soft) 50%, transparent 50%);
+  background-size: 24px 24px;
+  padding: 16px;
+  border-radius: 24px;
+  border: 2px solid var(--gingham-red);
+  margin: 3rem 0 2.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.kitchen-lab-inner {
+  background: var(--cream-card);
+  border-radius: 14px;
+  padding: 1.75rem 1.5rem;
+  border: 2px solid rgba(217, 100, 89, 0.25);
+}
+
+.kitchen-lab-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px dashed var(--border-warm);
+}
+
+.kitchen-lab-header h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin-bottom: 0.2rem;
+}
+
+.print-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--gingham-red);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 0.65rem 1.2rem;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #B3483E;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+  min-height: 44px;
+}
+
+.print-btn:hover {
+  background: #C45247;
+  transform: translateY(-1px);
+}
+
+.print-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #B3483E;
+}
+
+.safety-box {
+  background: #FFF3F1;
+  border: 2px solid rgba(217, 100, 89, 0.45);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.35rem;
+  margin-bottom: 2rem;
+}
+
+.safety-box h3 {
+  color: #A83A30;
+  font-size: 1.3rem;
+  margin-bottom: 0.85rem;
+}
+
+.safety-box h4 {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--ink);
+  margin: 1rem 0 0.4rem;
+}
+
+.recipe-block {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px dashed var(--border-warm);
+}
+
+.recipe-meta {
+  display: inline-block;
+  background: var(--saffron-soft);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1rem;
+}
+
+.puzzle-box {
+  background: var(--saffron-soft);
+  border: 2px solid var(--saffron);
+  border-left: 6px solid var(--terracotta);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.2rem;
+  margin-top: 1.25rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   10. BUTTONS, TEASER & ERROR FALLBACK
+   ========================================================================== */
+.cta-wrap {
+  margin-top: 2.25rem;
+  text-align: center;
+}
+
+.primary-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--saffron);
+  color: var(--ink);
+  border: 2px solid var(--terracotta);
+  border-radius: var(--radius-pill);
+  padding: 0.85rem 1.65rem;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 1.05rem;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(217, 107, 39, 0.35);
+  transition: transform 0.15s ease, background-color 0.2s ease;
+  min-height: 48px;
+}
+
+.primary-btn:hover {
+  background: #FAD566;
+  transform: translateY(-2px);
+}
+
+.teaser-card {
+  background: var(--sage-soft);
+  border: 2px solid var(--sage);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.5rem;
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.teaser-card p {
+  margin-bottom: 0;
+  font-weight: 700;
+  color: #2E4213;
+}
+
+.error-card {
+  background: var(--cream-card);
+  border: 2px solid var(--gingham-red);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  text-align: center;
+  margin: 2rem auto;
+  max-width: 560px;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 1.5rem 1.25rem 2.5rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   11. TAP-TO-ZOOM LIGHTBOX MODAL
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(28, 18, 12, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 960px;
+  width: 100%;
+  max-height: 92vh;
+  background: var(--cream-card);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  border: 3px solid var(--saffron);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  overflow-y: auto;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--border-warm);
+  background: var(--cream-card);
+  color: var(--ink);
+  font-size: 1.35rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.lightbox-close:hover {
+  background: var(--saffron);
+  border-color: var(--terracotta);
+}
+
+.lightbox-media {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.lightbox-media img {
+  max-width: 100%;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-md);
+  display: block;
+}
+
+.lightbox-caption {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--ink);
+  text-align: center;
+  margin: 0;
+  padding: 0 2rem;
+}
+
+/* ==========================================================================
+   12. RESPONSIVE ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 600px) {
+  .book-main {
+    padding: 1.4rem 1rem 3rem;
+  }
+
+  .encyclopaedia-spread,
+  .kitchen-lab-inner {
+    padding: 1.35rem 1.05rem;
+  }
+
+  .notebook-card {
+    padding: 1.4rem 1.1rem 1.4rem 2.35rem;
+    background-image:
+      linear-gradient(90deg, transparent 1.6rem, rgba(217, 100, 89, 0.22) 1.6rem, rgba(217, 100, 89, 0.22) 1.7rem, transparent 1.7rem),
+      repeating-linear-gradient(to bottom, transparent 0, transparent 1.95rem, rgba(110, 143, 61, 0.16) 1.95rem, rgba(110, 143, 61, 0.16) 2.02rem);
+  }
+
+  .kitchen-lab-outer {
+    padding: 10px;
+  }
+}
+
+/* ==========================================================================
+   13. CLEAN PRINT STYLESHEET — PRINTS ONLY THE KITCHEN LAB CARD
+   ========================================================================== */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #1A1A1A !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .site-header,
+  .site-footer,
+  .lightbox,
+  .chapter-header,
+  .cook-along-banner,
+  .story-section,
+  .encyclopaedia-spread,
+  .notebook-card,
+  .teaser-card,
+  .print-btn,
+  .zoom-hint {
+    display: none !important;
+  }
+
+  .book-main {
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  .kitchen-lab-outer {
+    background: none !important;
+    border: 2px solid #D96459 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 10px !important;
+  }
+
+  .kitchen-lab-inner {
+    background: #FFFFFF !important;
+    border: none !important;
+    padding: 12pt !important;
+  }
+
+  .safety-box,
+  .puzzle-box,
+  .story-figure {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  .story-figure {
+    max-width: 82%;
+    margin: 10pt auto;
+  }
+}
