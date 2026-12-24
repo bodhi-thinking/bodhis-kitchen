@@ -1,19 +1,24 @@
 import type { ChapterComponentProps } from '../types/book';
+import { BookReader } from '../components/BookReader';
+import { BookPage } from '../components/BookPage';
 import { StoryFigure } from '../components/StoryFigure';
+
 /**
  * 000 — Prologue: A little curiosity can take you a long way
+ * 2 Spreads (4 Pages)
  */
-export function PrologueChapter({ onSelectChapter, onOpenLightbox }: ChapterComponentProps) {
+export function PrologueChapter({
+  readingMode,
+  onOpenLightbox,
+  onSelectChapter
+}: ChapterComponentProps) {
   return (
-    <article className="chapter-article" aria-labelledby="prologue-title">
-      <header className="chapter-header">
+    <BookReader chapterTitle="Prologue · Bodhi's Kitchen" readingMode={readingMode}>
+      {/* SPREAD 1 — LEFT PAGE */}
+      <BookPage variant="story">
         <span className="pill">Prologue &middot; 000</span>
-        <h1 className="chapter-title" id="prologue-title">
-          000 &mdash; A little curiosity can take you a long way
-        </h1>
-      </header>
+        <h1 className="chapter-title">A little curiosity can take you a long way</h1>
 
-      <div className="story-section">
         <p>
           Bodhi has always had a lot of questions.
           <br />
@@ -27,13 +32,6 @@ export function PrologueChapter({ onSelectChapter, onOpenLightbox }: ChapterComp
           kitchen?
         </p>
 
-        <StoryFigure
-                  src="/images/ch00/01-intro.png"
-                  caption="Introduction to Bodhi's kitchen lab"
-                  filepath="public/images/ch00/01-intro.png"
-                  onZoom={onOpenLightbox}
-                />
-
         <p>
           He likes taking things apart, putting them together, trying things out and finding out
           what makes them work. Sometimes he gets the answer. Sometimes the experiment doesn't quite
@@ -41,7 +39,9 @@ export function PrologueChapter({ onSelectChapter, onOpenLightbox }: ChapterComp
           something else he hadn't thought about at all.
         </p>
 
-        <p>This holiday, he had something special: time.</p>
+        <p>
+          <strong>This holiday, he had something special: time.</strong>
+        </p>
 
         <p>
           Time to explore, to experiment and to follow a question wherever it took him. There was no
@@ -49,6 +49,25 @@ export function PrologueChapter({ onSelectChapter, onOpenLightbox }: ChapterComp
           ingredients to mix, measurements to make and plenty of opportunities to get things a
           little messy.
         </p>
+      </BookPage>
+
+      {/* SPREAD 1 — RIGHT PAGE (PROLOGUE ILLUSTRATION) */}
+      <BookPage variant="illustration">
+        <StoryFigure
+          src="/images/ch00/01-intro.png"
+          caption="Welcome to Bodhi's Kitchen Lab — where everyday questions turn into experiments"
+          filepath="public/images/ch00/01-intro.png"
+          onZoom={onOpenLightbox}
+        />
+        <p className="pull-quote">
+          &ldquo;Observe. Measure. Mix. Experiment. Explore.&rdquo;
+        </p>
+      </BookPage>
+
+      {/* SPREAD 2 — LEFT PAGE */}
+      <BookPage variant="story">
+        <span className="pill pill-sage">Why the Kitchen?</span>
+        <h2 className="section-heading">A laboratory hiding in plain sight</h2>
 
         <p>And what better place to begin than the kitchen?</p>
 
@@ -73,30 +92,42 @@ export function PrologueChapter({ onSelectChapter, onOpenLightbox }: ChapterComp
           the stories of scientists from hundreds of years ago began to make sense in the most
           unexpected ways.
         </p>
+      </BookPage>
+
+      {/* SPREAD 2 — RIGHT PAGE */}
+      <BookPage variant="story">
+        <span className="pill">Step Inside</span>
+        <h2 className="section-heading">Ready for the first mystery?</h2>
 
         <p>
           There was always another question waiting around the corner. This little book is a record
-          of some of those discoveries &mdash; experiments, observations, surprises and the
-          occasional kitchen mishap. You don't need a fancy laboratory to begin. Just a few everyday
-          ingredients, a curious mind, a notebook and an adult nearby when things get hot!
+          of some of those discoveries&mdash;experiments, observations, surprises and the occasional
+          kitchen mishap.
         </p>
 
         <p>
-          So, shall we step into Bodhi's kitchen?
+          You don't need a fancy laboratory to begin. Just a few everyday ingredients, a curious
+          mind, a notebook and an adult nearby when things get hot!
+        </p>
+
+        <p className="pull-quote">
+          So, shall we step into Bodhi&apos;s kitchen?
           <br />
           Our first mystery is waiting in a saucepan.
         </p>
 
-        <div className="cta-wrap">
+        <div className="teaser-card" style={{ marginTop: 'auto' }}>
+          <span className="pill pill-sage">Chapter 1</span>
+          <p>The Custard Mystery &mdash; Why does milk turn into custard?</p>
           <button
             type="button"
             className="primary-btn"
             onClick={() => onSelectChapter('001-custard-mystery')}
           >
-            Start Chapter 1: The Custard Mystery &rarr;
+            Open Chapter 1 &rarr;
           </button>
         </div>
-      </div>
-    </article>
+      </BookPage>
+    </BookReader>
   );
 }

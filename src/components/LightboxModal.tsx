@@ -7,7 +7,7 @@ interface LightboxModalProps {
 }
 
 /**
- * Accessible tap-to-zoom lightbox modal for inspecting detailed illustrations on mobile.
+ * Accessible tap-to-zoom lightbox modal for inspecting detailed illustrations.
  */
 export function LightboxModal({ item, onClose }: LightboxModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);

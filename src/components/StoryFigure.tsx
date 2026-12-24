@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from 'react';
+import { useEffect, useState, type KeyboardEvent } from 'react';
 import type { LightboxData } from '../types/book';
 
 interface StoryFigureProps {
@@ -17,6 +17,11 @@ interface StoryFigureProps {
  */
 export function StoryFigure({ src, caption, filepath, onZoom }: StoryFigureProps) {
   const [hasError, setHasError] = useState(false);
+
+  // Reset fallback state cleanly if the image source changes
+  useEffect(() => {
+    setHasError(false);
+  }, [src]);
 
   const handleOpen = () => {
     onZoom({
@@ -47,8 +52,8 @@ export function StoryFigure({ src, caption, filepath, onZoom }: StoryFigureProps
         <div className="img-fallback">
           <div className="img-fallback-icon" aria-hidden="true">
             <svg
-              width="24"
-              height="24"
+              width="22"
+              height="22"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"

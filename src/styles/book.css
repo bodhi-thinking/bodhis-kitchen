@@ -2,6 +2,8 @@
    1. DESIGN TOKENS — PAPER-CUT CHILDREN'S BOOK PALETTE
    ========================================================================== */
 :root {
+  --desk-bg: #E9DAC2;
+  --desk-accent: #DFCCB0;
   --parchment: #FBF3E4;
   --parchment-deep: #F3E4CA;
   --cream-card: #FFF9EC;
@@ -17,6 +19,7 @@
   --gingham-red-soft: rgba(217, 100, 89, 0.28);
   --border-warm: #E4D0B0;
   --shadow-soft: 0 8px 24px rgba(43, 29, 20, 0.08);
+  --shadow-book: 0 22px 48px rgba(43, 29, 20, 0.18), 0 6px 14px rgba(43, 29, 20, 0.1);
   --radius-lg: 20px;
   --radius-md: 14px;
   --radius-pill: 999px;
@@ -25,7 +28,7 @@
 }
 
 /* ==========================================================================
-   2. BASE & PARCHMENT PAPER-GRAIN BACKGROUND
+   2. BASE & WARM READING DESK / PARCHMENT CANVAS
    ========================================================================== */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -40,33 +43,37 @@ body {
   margin: 0;
   padding: 0;
   color: var(--ink);
-  background-color: var(--parchment);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  background-color: var(--desk-bg);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(255, 249, 236, 0.5), transparent 55%),
+    radial-gradient(circle at 85% 90%, rgba(217, 107, 39, 0.09), transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
   font-family: var(--font-sans);
-  font-size: 1.08rem;
-  line-height: 1.78;
+  font-size: 1.03rem;
+  line-height: 1.72;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  min-height: 100vh;
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-serif);
   color: var(--ink);
-  line-height: 1.25;
+  line-height: 1.24;
   margin-top: 0;
 }
 
 p {
-  margin: 0 0 1.15rem;
+  margin: 0 0 0.95rem;
 }
 
 ul, ol {
-  margin: 0 0 1.25rem;
-  padding-left: 1.4rem;
+  margin: 0 0 1rem;
+  padding-left: 1.35rem;
 }
 
 li {
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.4rem;
 }
 
 a {
@@ -76,22 +83,22 @@ a {
 }
 
 /* ==========================================================================
-   3. TOP NAVIGATION BAR
+   3. TOP NAVIGATION BAR + BOOK / SCROLL VIEW TOGGLE
    ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 50;
-  background: rgba(251, 243, 228, 0.94);
+  z-index: 60;
+  background: rgba(251, 243, 228, 0.95);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-bottom: 2px solid var(--border-warm);
 }
 
 .header-inner {
-  max-width: 780px;
+  max-width: 1220px;
   margin: 0 auto;
-  padding: 0.75rem 1.25rem;
+  padding: 0.65rem 1.25rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -105,7 +112,7 @@ a {
   gap: 0.55rem;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   color: var(--ink);
   letter-spacing: -0.01em;
 }
@@ -120,9 +127,16 @@ a {
   flex-shrink: 0;
 }
 
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
 .chapter-nav {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.45rem;
   flex-wrap: wrap;
 }
 
@@ -133,12 +147,12 @@ a {
   color: var(--ink);
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 0.92rem;
-  padding: 0.5rem 0.95rem;
+  font-size: 0.88rem;
+  padding: 0.42rem 0.85rem;
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-  min-height: 40px;
+  min-height: 38px;
 }
 
 .nav-btn:hover {
@@ -153,32 +167,368 @@ a {
   box-shadow: 0 3px 0 rgba(217, 107, 39, 0.28);
 }
 
+.mode-toggle {
+  display: inline-flex;
+  background: var(--parchment-deep);
+  border: 2px solid var(--border-warm);
+  border-radius: var(--radius-pill);
+  padding: 2px;
+}
+
+.mode-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+  min-height: 32px;
+}
+
+.mode-btn[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--cream-card);
+}
+
 /* ==========================================================================
-   4. MAIN READING CONTAINER
+   4. BOOK READER STAGE (OPEN TWO-PAGE BOOK ON DESKTOP, SINGLE PAGE ON MOBILE)
    ========================================================================== */
-.book-main {
-  max-width: 740px;
+.book-stage {
+  max-width: 1220px;
   margin: 0 auto;
-  padding: 2rem 1.25rem 4rem;
+  padding: 1.5rem 1.25rem 2.25rem;
 }
 
-.chapter-article {
-  animation: fadeIn 0.25s ease;
+.book-shell-wrap {
+  position: relative;
+  perspective: 2000px;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
+/* Red-gingham "Kitchen Lab" Bookmark Ribbon tucked into the top edge */
+.kitchen-ribbon {
+  position: absolute;
+  top: -12px;
+  right: 28px;
+  z-index: 20;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 1rem 0.5rem;
+  border: 2px solid var(--gingham-red);
+  border-radius: 10px 10px 12px 12px;
+  background-color: #FFF5F3;
+  background-image:
+    linear-gradient(90deg, rgba(217, 100, 89, 0.18) 50%, transparent 50%),
+    linear-gradient(rgba(217, 100, 89, 0.18) 50%, transparent 50%);
+  background-size: 14px 14px;
+  color: #8F2B23;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.84rem;
+  cursor: pointer;
+  box-shadow: 0 5px 12px rgba(43, 29, 20, 0.14);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.kitchen-ribbon:hover {
+  transform: translateY(-2px);
+  background-color: #FFEAE6;
+}
+
+/* Open Book Frame */
+.book-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: clamp(615px, calc(100vh - 185px), 685px);
+  background: var(--parchment);
+  border-radius: 18px;
+  border: 2px solid #D8C09B;
+  box-shadow:
+    var(--shadow-book),
+    -6px 0 0 -2px #F1E2C9,
+    -7px 0 0 -1px #D3B993,
+    6px 0 0 -2px #F1E2C9,
+    7px 0 0 -1px #D3B993;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+/* Center spine crease shadow in two-page desktop view */
+.book-spread::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 44px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 10;
+  background: linear-gradient(
+    90deg,
+    rgba(43, 29, 20, 0) 0%,
+    rgba(43, 29, 20, 0.09) 46%,
+    rgba(43, 29, 20, 0.17) 50%,
+    rgba(43, 29, 20, 0.08) 54%,
+    rgba(43, 29, 20, 0) 100%
+  );
+}
+
+/* Smooth page-turn animations */
+.book-spread.flip-next {
+  animation: pageTurnNext 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.book-spread.flip-prev {
+  animation: pageTurnPrev 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pageTurnNext {
+  0% {
+    opacity: 0.72;
+    transform: rotateY(-4deg) translateX(10px);
   }
-  to {
+  100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: rotateY(0deg) translateX(0);
   }
+}
+
+@keyframes pageTurnPrev {
+  0% {
+    opacity: 0.72;
+    transform: rotateY(4deg) translateX(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0deg) translateX(0);
+  }
+}
+
+/* Individual Book Page */
+.book-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  padding: 1.7rem 2.2rem 1.25rem;
+  background-color: var(--parchment);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  min-width: 0;
+}
+
+.book-page--hidden {
+  display: none;
+}
+
+.book-page--left {
+  padding-right: 2.65rem;
+}
+
+.book-page--right {
+  padding-left: 2.65rem;
+}
+
+.book-page-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding-right: 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-warm) transparent;
+}
+
+/* Page Footer (Running header/footer & corner page number) */
+.book-page-footer {
+  flex-shrink: 0;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  border-top: 1px dashed rgba(212, 185, 146, 0.7);
+}
+
+.book-page--right .book-page-footer {
+  flex-direction: row-reverse;
+}
+
+.page-number-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 0.45rem;
+  border-radius: var(--radius-pill);
+  background: var(--parchment-deep);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+/* Page Variants */
+.book-page--illustration .book-page-body {
+  justify-content: center;
+}
+
+.book-page--encyclopaedia {
+  background-color: #FFF8E6;
+  box-shadow: inset 0 0 0 10px #FFF8E6, inset 0 0 0 13px rgba(246, 200, 76, 0.65);
+}
+
+.book-page--notebook {
+  background-color: #FFFDF7;
+  background-image:
+    linear-gradient(90deg, transparent 2.1rem, rgba(217, 100, 89, 0.22) 2.1rem, rgba(217, 100, 89, 0.22) 2.2rem, transparent 2.2rem),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 1.88rem, rgba(110, 143, 61, 0.16) 1.88rem, rgba(110, 143, 61, 0.16) 1.95rem);
+  padding-left: 3rem;
+}
+
+.book-page--kitchen {
+  background-color: var(--cream-card);
+  box-shadow: inset 0 0 0 10px rgba(217, 100, 89, 0.16), inset 0 0 0 12px rgba(217, 100, 89, 0.35);
+}
+
+/* Book Bottom Navigation Controls */
+.book-controls {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  background: rgba(255, 249, 236, 0.92);
+  border: 2px solid var(--border-warm);
+  border-radius: var(--radius-lg);
+  padding: 0.75rem 1.1rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.turn-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--saffron);
+  color: var(--ink);
+  border: 2px solid var(--terracotta);
+  border-radius: var(--radius-pill);
+  padding: 0.55rem 1.15rem;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.94rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(217, 107, 39, 0.32);
+  transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+  min-height: 44px;
+}
+
+.turn-btn:hover:not(:disabled) {
+  background: #FAD566;
+  transform: translateY(-1px);
+}
+
+.turn-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.book-progress-wrap {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.book-progress-label {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.book-progress-track {
+  width: 100%;
+  max-width: 320px;
+  height: 8px;
+  background: var(--parchment-deep);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  border: 1px solid var(--border-warm);
+}
+
+.book-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--saffron), var(--terracotta));
+  border-radius: var(--radius-pill);
+  transition: width 0.28s ease;
+}
+
+.book-hint {
+  text-align: center;
+  margin-top: 0.65rem;
+  font-size: 0.83rem;
+  color: var(--ink-soft);
+  font-weight: 600;
 }
 
 /* ==========================================================================
-   5. SAFFRON PILLS, HEADERS & CALLOUTS
+   5. SCROLL VIEW MODE (CONTINUOUS READER FOR PARENTS AT THE COUNTER)
+   ========================================================================== */
+.scroll-stage {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 3.5rem;
+}
+
+.scroll-pages {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.scroll-stage .book-page {
+  display: flex !important;
+  height: auto;
+  overflow: visible;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border-warm);
+  box-shadow: var(--shadow-soft);
+  padding: 1.85rem 1.85rem 1.6rem;
+}
+
+.scroll-stage .book-page-body {
+  overflow: visible;
+  padding-right: 0;
+}
+
+.scroll-stage .book-page--notebook {
+  padding-left: 3rem;
+}
+
+.scroll-stage .book-page-footer {
+  display: none;
+}
+
+/* ==========================================================================
+   6. TYPOGRAPHY, PILLS, HEADERS & CALLOUT BOXES
    ========================================================================== */
 .pill {
   display: inline-flex;
@@ -188,13 +538,14 @@ a {
   color: var(--ink);
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 0.35rem 0.95rem;
+  padding: 0.3rem 0.85rem;
   border-radius: var(--radius-pill);
   border: 2px solid rgba(217, 107, 39, 0.35);
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.7rem;
+  width: fit-content;
 }
 
 .pill-sage {
@@ -203,99 +554,307 @@ a {
   border-color: rgba(110, 143, 61, 0.4);
 }
 
-.chapter-header {
-  text-align: center;
-  margin-bottom: 2rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 2px dashed var(--border-warm);
+.pill-kitchen {
+  background: #FFE8E5;
+  color: #9C3228;
+  border-color: rgba(217, 100, 89, 0.45);
 }
 
 .chapter-title {
-  font-size: clamp(1.9rem, 5vw, 2.75rem);
-  margin-bottom: 0.45rem;
+  font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+  margin-bottom: 0.35rem;
 }
 
 .chapter-subtitle {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.2rem;
+  font-size: 1.12rem;
   color: var(--terracotta-dark);
-  margin-bottom: 0;
-}
-
-.cook-along-banner {
-  background: var(--cream-card);
-  border: 2px solid var(--saffron);
-  border-left: 6px solid var(--terracotta);
-  border-radius: var(--radius-md);
-  padding: 0.9rem 1.15rem;
-  margin-bottom: 2.25rem;
-  font-weight: 700;
-  font-size: 0.98rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  box-shadow: var(--shadow-soft);
-}
-
-.cook-along-banner a {
-  color: var(--terracotta-dark);
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.story-section {
-  margin-bottom: 2.5rem;
+  margin-bottom: 1rem;
 }
 
 .section-heading {
-  font-size: clamp(1.35rem, 3.5vw, 1.65rem);
-  margin-bottom: 1rem;
+  font-size: clamp(1.25rem, 2.5vw, 1.48rem);
+  margin-bottom: 0.85rem;
   display: flex;
   align-items: baseline;
-  gap: 0.6rem;
-  color: var(--ink);
+  gap: 0.55rem;
 }
 
 .section-num {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 2rem;
-  height: 2rem;
-  padding: 0 0.45rem;
+  min-width: 1.85rem;
+  height: 1.85rem;
+  padding: 0 0.4rem;
   border-radius: var(--radius-pill);
   background: var(--saffron);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 800;
   flex-shrink: 0;
 }
 
 .sub-heading {
-  font-size: 1.2rem;
+  font-size: 1.12rem;
   color: var(--terracotta-dark);
-  margin: 1.5rem 0 0.65rem;
+  margin: 1rem 0 0.45rem;
 }
 
-.scene-break {
+.notebook-heading {
+  color: #3F571D;
+  font-size: 1.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.notebook-sub {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--sage);
+  margin: 1rem 0 0.45rem;
+}
+
+.notebook-closing {
+  margin-top: 1.1rem;
+  padding-top: 0.85rem;
+  border-top: 2px dashed rgba(110, 143, 61, 0.35);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.pull-quote {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1.1rem;
+  background: var(--cream-card);
+  border: 2px dashed var(--saffron);
+  border-radius: var(--radius-md);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--ink);
   text-align: center;
-  color: var(--terracotta);
-  font-size: 1.25rem;
-  letter-spacing: 0.5rem;
-  margin: 1.75rem 0;
-  user-select: none;
+}
+
+.curious-note-box {
+  margin-top: 0.9rem;
+  padding: 0.95rem 1.1rem;
+  background: rgba(246, 200, 76, 0.16);
+  border: 2px solid var(--saffron);
+  border-radius: var(--radius-md);
+  font-size: 0.96rem;
+}
+
+/* Encyclopaedia Periodic Table Element Card (Ch 1 Iodine Detour) */
+.element-card {
+  background: linear-gradient(150deg, #FFFDF8 0%, #F7ECFA 100%);
+  border: 2px solid #B784C7;
+  border-radius: var(--radius-lg);
+  padding: 1.15rem 1.35rem;
+  margin: 0.25rem 0 1rem;
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.element-tile {
+  width: 108px;
+  min-height: 112px;
+  background: #FFFFFF;
+  border: 3px solid #7A3E8F;
+  border-radius: 14px;
+  padding: 0.45rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 5px 0 rgba(122, 62, 143, 0.2);
+}
+
+.element-number {
+  align-self: flex-start;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #7A3E8F;
+  line-height: 1;
+}
+
+.element-symbol {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 2.55rem;
+  color: #4A1F5B;
+  line-height: 1.05;
+}
+
+.element-name {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.84rem;
+  color: var(--ink);
+  margin-top: 0.1rem;
+}
+
+.element-facts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.element-facts li {
+  margin-bottom: 0.3rem;
+}
+
+.element-facts li:last-child {
+  margin-bottom: 0;
+}
+
+.safety-box {
+  background: #FFF3F1;
+  border: 2px solid rgba(217, 100, 89, 0.42);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.1rem;
+  font-size: 0.92rem;
+  line-height: 1.54;
+}
+
+.safety-box h3 {
+  color: #A83A30;
+  font-size: 1.16rem;
+  margin-bottom: 0.55rem;
+}
+
+.safety-box h4 {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--ink);
+  margin: 0.65rem 0 0.25rem;
+}
+
+.safety-box ul {
+  margin-bottom: 0.5rem;
+}
+
+.safety-box li {
+  margin-bottom: 0.24rem;
+}
+
+.recipe-meta {
+  display: inline-block;
+  background: var(--saffron-soft);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 0.22rem 0.75rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.75rem;
+}
+
+.puzzle-box {
+  background: var(--saffron-soft);
+  border: 2px solid var(--saffron);
+  border-left: 6px solid var(--terracotta);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  margin-top: 0.9rem;
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.kitchen-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.print-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--gingham-red);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 0.55rem 1.05rem;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #B3483E;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+  min-height: 40px;
+}
+
+.print-btn:hover {
+  background: #C45247;
+  transform: translateY(-1px);
+}
+
+.primary-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--saffron);
+  color: var(--ink);
+  border: 2px solid var(--terracotta);
+  border-radius: var(--radius-pill);
+  padding: 0.75rem 1.45rem;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.98rem;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(217, 107, 39, 0.34);
+  transition: transform 0.15s ease, background-color 0.2s ease;
+  min-height: 46px;
+}
+
+.primary-btn:hover {
+  background: #FAD566;
+  transform: translateY(-2px);
+}
+
+.teaser-card {
+  background: var(--sage-soft);
+  border: 2px solid var(--sage);
+  border-radius: var(--radius-md);
+  padding: 1.05rem 1.2rem;
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.teaser-card p {
+  margin-bottom: 0.8rem;
+  font-weight: 700;
+  color: #2E4213;
+}
+
+.teaser-card p:last-child {
+  margin-bottom: 0;
 }
 
 /* ==========================================================================
-   6. ILLUSTRATION FIGURES & FALLBACK FRAMES (TAP-TO-ZOOM)
+   7. ILLUSTRATION FIGURES & FALLBACK FRAMES (TAP-TO-ZOOM)
    ========================================================================== */
 .story-figure {
-  margin: 1.75rem 0 2rem;
-  padding: 0.75rem;
+  margin: 0.35rem 0 0.65rem;
+  padding: 0.65rem;
   background: var(--cream-card);
   border: 2px solid var(--border-warm);
   border-radius: var(--radius-lg);
@@ -317,10 +876,15 @@ a {
   background: var(--parchment-deep);
 }
 
+.book-spread .story-figure img {
+  max-height: 365px;
+  object-fit: contain;
+}
+
 .story-figure figcaption {
-  margin-top: 0.7rem;
+  margin-top: 0.55rem;
   padding: 0 0.35rem;
-  font-size: 0.93rem;
+  font-size: 0.9rem;
   color: var(--ink-soft);
   text-align: center;
   font-weight: 600;
@@ -329,7 +893,7 @@ a {
 .zoom-hint {
   display: inline-block;
   margin-left: 0.35rem;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--terracotta);
   font-weight: 700;
 }
@@ -348,13 +912,13 @@ a {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 1.5rem;
-  gap: 0.6rem;
+  padding: 1.25rem;
+  gap: 0.5rem;
 }
 
 .img-fallback-icon {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: var(--saffron-soft);
   border: 2px solid var(--terracotta);
@@ -366,290 +930,24 @@ a {
 
 .img-fallback-caption {
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--ink);
-  max-width: 38ch;
+  max-width: 36ch;
 }
 
 .img-fallback-path {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   background: var(--cream-card);
   border: 1px solid var(--border-warm);
   color: var(--ink-soft);
-  padding: 0.25rem 0.65rem;
+  padding: 0.2rem 0.6rem;
   border-radius: var(--radius-pill);
 }
 
 /* ==========================================================================
-   7. ENCYCLOPAEDIA SPREAD (OPTIONAL DEEP DIVE)
-   ========================================================================== */
-.encyclopaedia-spread {
-  background: var(--cream-card);
-  border: 3px dashed var(--saffron);
-  border-radius: var(--radius-lg);
-  padding: 1.75rem 1.5rem;
-  margin: 2.75rem 0;
-  box-shadow: var(--shadow-soft);
-}
-
-.encyclopaedia-spread .spread-header {
-  text-align: center;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 2px solid var(--saffron-soft);
-}
-
-.encyclopaedia-spread h2 {
-  font-size: clamp(1.5rem, 4vw, 1.95rem);
-  margin-bottom: 0.25rem;
-}
-
-.encyclopaedia-note {
-  font-size: 0.92rem;
-  color: var(--ink-soft);
-  font-style: italic;
-  margin-bottom: 0;
-}
-
-/* ==========================================================================
-   8. BODHI'S OBSERVATION NOTEBOOK (LINED PAPER + SAGE ACCENTS)
-   ========================================================================== */
-.notebook-card {
-  background-color: #FFFDF7;
-  background-image:
-    linear-gradient(90deg, transparent 2.2rem, rgba(217, 100, 89, 0.22) 2.2rem, rgba(217, 100, 89, 0.22) 2.3rem, transparent 2.3rem),
-    repeating-linear-gradient(to bottom, transparent 0, transparent 1.95rem, rgba(110, 143, 61, 0.16) 1.95rem, rgba(110, 143, 61, 0.16) 2.02rem);
-  border: 2px solid var(--sage);
-  border-radius: 6px 18px 18px 6px;
-  padding: 1.75rem 1.5rem 1.75rem 3rem;
-  margin: 2.75rem 0;
-  box-shadow: 0 10px 24px rgba(43, 29, 20, 0.08);
-  position: relative;
-}
-
-.notebook-card::before {
-  content: '';
-  position: absolute;
-  top: -6px;
-  left: 16px;
-  right: 16px;
-  height: 10px;
-  background-image: radial-gradient(circle at 6px 6px, var(--parchment) 5px, transparent 5.5px);
-  background-size: 14px 10px;
-  background-repeat: repeat-x;
-}
-
-.notebook-card h2 {
-  color: #3F571D;
-  font-size: clamp(1.45rem, 3.8vw, 1.8rem);
-  margin-bottom: 1rem;
-}
-
-.notebook-card h3 {
-  font-family: var(--font-sans);
-  font-weight: 800;
-  font-size: 1.05rem;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: var(--sage);
-  margin: 1.25rem 0 0.5rem;
-}
-
-.notebook-closing {
-  margin-top: 1.35rem;
-  padding-top: 1rem;
-  border-top: 2px dashed rgba(110, 143, 61, 0.35);
-  font-style: italic;
-  color: var(--ink-soft);
-  margin-bottom: 0;
-}
-
-/* ==========================================================================
-   9. THE KITCHEN LAB (RED-AND-WHITE GINGHAM BORDER + PRINT BUTTON)
-   ========================================================================== */
-.kitchen-lab-outer {
-  background-color: var(--parchment);
-  background-image:
-    linear-gradient(90deg, var(--gingham-red-soft) 50%, transparent 50%),
-    linear-gradient(var(--gingham-red-soft) 50%, transparent 50%);
-  background-size: 24px 24px;
-  padding: 16px;
-  border-radius: 24px;
-  border: 2px solid var(--gingham-red);
-  margin: 3rem 0 2.5rem;
-  box-shadow: var(--shadow-soft);
-}
-
-.kitchen-lab-inner {
-  background: var(--cream-card);
-  border-radius: 14px;
-  padding: 1.75rem 1.5rem;
-  border: 2px solid rgba(217, 100, 89, 0.25);
-}
-
-.kitchen-lab-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 1.25rem;
-  margin-bottom: 1.5rem;
-  border-bottom: 2px dashed var(--border-warm);
-}
-
-.kitchen-lab-header h2 {
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  margin-bottom: 0.2rem;
-}
-
-.print-btn {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: var(--gingham-red);
-  color: #FFFFFF;
-  border: none;
-  border-radius: var(--radius-pill);
-  padding: 0.65rem 1.2rem;
-  font-family: var(--font-sans);
-  font-weight: 800;
-  font-size: 0.95rem;
-  cursor: pointer;
-  box-shadow: 0 4px 0 #B3483E;
-  transition: transform 0.15s ease, background-color 0.2s ease;
-  min-height: 44px;
-}
-
-.print-btn:hover {
-  background: #C45247;
-  transform: translateY(-1px);
-}
-
-.print-btn:active {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 #B3483E;
-}
-
-.safety-box {
-  background: #FFF3F1;
-  border: 2px solid rgba(217, 100, 89, 0.45);
-  border-radius: var(--radius-md);
-  padding: 1.25rem 1.35rem;
-  margin-bottom: 2rem;
-}
-
-.safety-box h3 {
-  color: #A83A30;
-  font-size: 1.3rem;
-  margin-bottom: 0.85rem;
-}
-
-.safety-box h4 {
-  font-family: var(--font-sans);
-  font-weight: 800;
-  font-size: 1rem;
-  color: var(--ink);
-  margin: 1rem 0 0.4rem;
-}
-
-.recipe-block {
-  margin-bottom: 2rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 2px dashed var(--border-warm);
-}
-
-.recipe-meta {
-  display: inline-block;
-  background: var(--saffron-soft);
-  color: var(--ink);
-  font-weight: 700;
-  font-size: 0.92rem;
-  padding: 0.25rem 0.8rem;
-  border-radius: var(--radius-pill);
-  margin-bottom: 1rem;
-}
-
-.puzzle-box {
-  background: var(--saffron-soft);
-  border: 2px solid var(--saffron);
-  border-left: 6px solid var(--terracotta);
-  border-radius: var(--radius-md);
-  padding: 1rem 1.2rem;
-  margin-top: 1.25rem;
-  font-weight: 700;
-}
-
-/* ==========================================================================
-   10. BUTTONS, TEASER & ERROR FALLBACK
-   ========================================================================== */
-.cta-wrap {
-  margin-top: 2.25rem;
-  text-align: center;
-}
-
-.primary-btn {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: var(--saffron);
-  color: var(--ink);
-  border: 2px solid var(--terracotta);
-  border-radius: var(--radius-pill);
-  padding: 0.85rem 1.65rem;
-  font-family: var(--font-sans);
-  font-weight: 800;
-  font-size: 1.05rem;
-  cursor: pointer;
-  box-shadow: 0 4px 0 rgba(217, 107, 39, 0.35);
-  transition: transform 0.15s ease, background-color 0.2s ease;
-  min-height: 48px;
-}
-
-.primary-btn:hover {
-  background: #FAD566;
-  transform: translateY(-2px);
-}
-
-.teaser-card {
-  background: var(--sage-soft);
-  border: 2px solid var(--sage);
-  border-radius: var(--radius-lg);
-  padding: 1.35rem 1.5rem;
-  margin-top: 2rem;
-  text-align: center;
-}
-
-.teaser-card p {
-  margin-bottom: 0;
-  font-weight: 700;
-  color: #2E4213;
-}
-
-.error-card {
-  background: var(--cream-card);
-  border: 2px solid var(--gingham-red);
-  border-radius: var(--radius-lg);
-  padding: 2rem;
-  text-align: center;
-  margin: 2rem auto;
-  max-width: 560px;
-}
-
-.site-footer {
-  text-align: center;
-  padding: 1.5rem 1.25rem 2.5rem;
-  font-size: 0.9rem;
-  color: var(--ink-soft);
-}
-
-/* ==========================================================================
-   11. TAP-TO-ZOOM LIGHTBOX MODAL
+   8. LIGHTBOX MODAL, FOOTER & ERROR CARD
    ========================================================================== */
 .lightbox {
   position: fixed;
@@ -664,7 +962,7 @@ a {
 
 .lightbox-content {
   position: relative;
-  max-width: 960px;
+  max-width: 980px;
   width: 100%;
   max-height: 92vh;
   background: var(--cream-card);
@@ -719,40 +1017,117 @@ a {
 
 .lightbox-caption {
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   color: var(--ink);
   text-align: center;
   margin: 0;
   padding: 0 2rem;
 }
 
+.error-card {
+  background: var(--cream-card);
+  border: 2px solid var(--gingham-red);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  text-align: center;
+  margin: 2rem auto;
+  max-width: 560px;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 0.75rem 1.25rem 2rem;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.footer-trust-note {
+  margin: 0.45rem auto 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  opacity: 0.92;
+}
+
 /* ==========================================================================
-   12. RESPONSIVE ADJUSTMENTS
+   9. MOBILE & TABLET SINGLE-PAGE BOOK MODE (< 960px)
    ========================================================================== */
-@media (max-width: 600px) {
-  .book-main {
-    padding: 1.4rem 1rem 3rem;
+@media (max-width: 959px) {
+  .book-stage {
+    padding: 1.25rem 0.9rem 2rem;
   }
 
-  .encyclopaedia-spread,
-  .kitchen-lab-inner {
-    padding: 1.35rem 1.05rem;
+  .book-spread {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 520px;
+    box-shadow: var(--shadow-book);
   }
 
-  .notebook-card {
-    padding: 1.4rem 1.1rem 1.4rem 2.35rem;
-    background-image:
-      linear-gradient(90deg, transparent 1.6rem, rgba(217, 100, 89, 0.22) 1.6rem, rgba(217, 100, 89, 0.22) 1.7rem, transparent 1.7rem),
-      repeating-linear-gradient(to bottom, transparent 0, transparent 1.95rem, rgba(110, 143, 61, 0.16) 1.95rem, rgba(110, 143, 61, 0.16) 2.02rem);
+  .book-spread::after {
+    display: none;
   }
 
-  .kitchen-lab-outer {
-    padding: 10px;
+  .book-page,
+  .book-page--left,
+  .book-page--right {
+    height: auto;
+    overflow: visible;
+    padding: 1.6rem 1.35rem 2rem;
+  }
+
+  .book-page-body {
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .book-spread .story-figure img {
+    max-height: none;
+  }
+
+  .book-page--notebook {
+    padding-left: 2.55rem;
+  }
+
+  .book-page--right .book-page-footer {
+    flex-direction: row;
+  }
+
+  .kitchen-ribbon {
+    right: 14px;
+    font-size: 0.78rem;
+    padding: 0.35rem 0.78rem 0.42rem;
   }
 }
 
 /* ==========================================================================
-   13. CLEAN PRINT STYLESHEET — PRINTS ONLY THE KITCHEN LAB CARD
+   9B. ACCESSIBILITY — RESPECT REDUCED-MOTION PREFERENCES
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .book-spread.flip-next,
+  .book-spread.flip-prev {
+    animation: none;
+  }
+
+  .nav-btn,
+  .turn-btn,
+  .primary-btn,
+  .print-btn,
+  .story-figure,
+  .kitchen-ribbon,
+  .book-progress-fill {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   10. CLEAN PRINT STYLESHEET — ALWAYS PRINTS ONLY THE KITCHEN LAB PAGES
    ========================================================================== */
 @media print {
   @page {
@@ -769,47 +1144,73 @@ a {
   .site-header,
   .site-footer,
   .lightbox,
-  .chapter-header,
-  .cook-along-banner,
-  .story-section,
-  .encyclopaedia-spread,
-  .notebook-card,
-  .teaser-card,
+  .kitchen-ribbon,
+  .book-controls,
+  .book-hint,
   .print-btn,
-  .zoom-hint {
+  .zoom-hint,
+  .book-page-footer,
+  .teaser-card {
     display: none !important;
   }
 
-  .book-main {
-    max-width: 100%;
-    padding: 0;
-    margin: 0;
-  }
-
-  .kitchen-lab-outer {
-    background: none !important;
-    border: 2px solid #D96459 !important;
+  .book-stage,
+  .scroll-stage {
+    max-width: 100% !important;
     padding: 0 !important;
     margin: 0 !important;
-    box-shadow: none !important;
-    border-radius: 10px !important;
   }
 
-  .kitchen-lab-inner {
-    background: #FFFFFF !important;
+  .book-spread,
+  .scroll-pages {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
     border: none !important;
-    padding: 12pt !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    min-height: 0 !important;
   }
 
-  .safety-box,
-  .puzzle-box,
-  .story-figure {
-    break-inside: avoid;
+  .book-spread::after {
+    display: none !important;
+  }
+
+  .book-page,
+  .book-page--hidden {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 12pt !important;
+    margin-bottom: 12pt !important;
+    background: #FFFFFF !important;
     box-shadow: none !important;
   }
 
+  .book-page-body {
+    overflow: visible !important;
+    padding-right: 0 !important;
+  }
+
+  /* When a chapter has a Kitchen Lab, print ONLY the Kitchen Lab pages cleanly */
+  .has-kitchen-lab .book-page {
+    display: none !important;
+  }
+
+  .has-kitchen-lab .book-page.book-page--kitchen {
+    display: block !important;
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+    border: 2px solid #D96459 !important;
+    border-radius: 10px !important;
+    padding: 12pt !important;
+    margin-bottom: 12pt !important;
+    break-inside: avoid;
+  }
+
   .story-figure {
-    max-width: 82%;
-    margin: 10pt auto;
+    max-width: 78%;
+    margin: 8pt auto;
+    box-shadow: none !important;
   }
 }

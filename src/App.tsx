@@ -1,12 +1,8 @@
 import { Component, useEffect, useState, type ErrorInfo, type ReactNode } from 'react';
 import { CHAPTERS } from './chapters';
 import { LightboxModal } from './components/LightboxModal';
-import type { LightboxData } from './types/book';
+import type { LightboxData, ReadingMode } from './types/book';
 
-/**
- * Reads the requested chapter from the URL query (?chapter=001-custard-mystery)
- * so parents and teachers can share direct links to any chapter.
- */
 function getInitialChapterSlug(): string {
   try {
     const params = new URLSearchParams(window.location.search);
@@ -28,9 +24,6 @@ interface ErrorBoundaryState {
   hasError: boolean;
 }
 
-/**
- * Safety net so unexpected runtime errors render a friendly recovery card.
- */
 class BookErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   constructor(props: ErrorBoundaryProps) {
     super(props);
@@ -50,7 +43,7 @@ class BookErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState
       return (
         <div className="error-card">
           <h2>Oops — a kitchen page slipped!</h2>
-          <p>Please refresh the page to return to Bodhi's Kitchen.</p>
+          <p>Please refresh the page to return to Bodhi&apos;s Kitchen.</p>
           <button
             type="button"
             className="primary-btn"
@@ -67,9 +60,9 @@ class BookErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState
 
 export function App() {
   const [activeSlug, setActiveSlug] = useState<string>(getInitialChapterSlug);
+  const [readingMode, setReadingMode] = useState<ReadingMode>('book');
   const [lightboxItem, setLightboxItem] = useState<LightboxData | null>(null);
 
-  // Sync browser back/forward button navigation
   useEffect(() => {
     const handlePopState = () => {
       setActiveSlug(getInitialChapterSlug());
@@ -97,40 +90,75 @@ export function App() {
   const activeChapter = CHAPTERS.find((ch) => ch.slug === activeSlug) ?? CHAPTERS[0];
   const ActiveChapterComponent = activeChapter.component;
 
+  // Keep the browser tab title synced to the open chapter
+  useEffect(() => {
+    document.title = activeChapter.navLabel + " — Bodhi's Kitchen";
+  }, [activeChapter]);
+
   return (
     <BookErrorBoundary>
       <header className="site-header">
         <div className="header-inner">
           <div className="brand">
             <span className="brand-dot" aria-hidden="true" />
-            <span>Bodhi's Kitchen</span>
+            <span>Bodhi&apos;s Kitchen</span>
           </div>
 
-          <nav className="chapter-nav" aria-label="Book Chapters">
-            {CHAPTERS.map((chapter) => (
+          <div className="header-controls">
+            <nav className="chapter-nav" aria-label="Book Chapters">
+              {CHAPTERS.map((chapter) => (
+                <button
+                  key={chapter.slug}
+                  type="button"
+                  className="nav-btn"
+                  aria-current={chapter.slug === activeChapter.slug ? 'page' : undefined}
+                  onClick={() => handleSelectChapter(chapter.slug)}
+                >
+                  {chapter.navLabel}
+                </button>
+              ))}
+            </nav>
+
+            <div className="mode-toggle" role="group" aria-label="Reading layout mode">
               <button
-                key={chapter.slug}
                 type="button"
-                className="nav-btn"
-                aria-current={chapter.slug === activeChapter.slug ? 'page' : undefined}
-                onClick={() => handleSelectChapter(chapter.slug)}
+                className="mode-btn"
+                aria-pressed={readingMode === 'book'}
+                onClick={() => setReadingMode('book')}
               >
-                {chapter.navLabel}
+                Book View
               </button>
-            ))}
-          </nav>
+              <button
+                type="button"
+                className="mode-btn"
+                aria-pressed={readingMode === 'scroll'}
+                onClick={() => setReadingMode('scroll')}
+              >
+                Scroll
+              </button>
+            </div>
+          </div>
         </div>
       </header>
 
-      <main className="book-main">
+      <main>
         <ActiveChapterComponent
+          readingMode={readingMode}
           onOpenLightbox={setLightboxItem}
           onSelectChapter={handleSelectChapter}
         />
       </main>
 
       <footer className="site-footer">
-        Bodhi's Kitchen &middot; Kitchen-Science Storybook
+        <div>Bodhi&apos;s Kitchen &middot; Kitchen-Science Storybook</div>
+        <p className="footer-trust-note">
+          <strong>Privacy Promise:</strong> Zero ads, zero tracking cookies, and zero personal data
+          collected.
+          <br />
+          <strong>Note for Parents &amp; Educators:</strong> Created for educational curiosity and
+          adult-supervised kitchen experiments. Health and nutrition notes are for general learning
+          only and are not medical advice.
+        </p>
       </footer>
 
       <LightboxModal item={lightboxItem} onClose={() => setLightboxItem(null)} />
